@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Application Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-wrap">
+      <h1>📋 Job Application Tracker</h1>
+      <button id="addBtn" class="btn-primary">+ Add Application</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">Total Applications</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statInterview">0</span>
+        <span class="stat-label">Interviews</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statOffer">0</span>
+        <span class="stat-label">Offers</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statRate">0%</span>
+        <span class="stat-label">Response Rate</span>
+      </div>
+    </section>
+
+    <!-- ============ FILTER / SEARCH ============ -->
+    <section class="toolbar">
+      <input type="text" id="searchBox" placeholder="Search by company or role...">
+      <select id="filterStatus">
+        <option value="all">All Status</option>
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <button id="exportBtn" class="btn-secondary">Export CSV</button>
+    </section>
+
+    <!-- ============ KANBAN BOARD ============ -->
+    <section class="board">
+      <div class="column" data-status="Applied">
+        <h3>Applied <span class="count" id="countApplied">0</span></h3>
+        <div class="card-list" id="listApplied"></div>
+      </div>
+      <div class="column" data-status="Interview">
+        <h3>Interview <span class="count" id="countInterview">0</span></h3>
+        <div class="card-list" id="listInterview"></div>
+      </div>
+      <div class="column" data-status="Offer">
+        <h3>Offer <span class="count" id="countOffer">0</span></h3>
+        <div class="card-list" id="listOffer"></div>
+      </div>
+      <div class="column" data-status="Rejected">
+        <h3>Rejected <span class="count" id="countRejected">0</span></h3>
+        <div class="card-list" id="listRejected"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ ADD / EDIT MODAL ============ -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modalTitle">Add Application</h2>
+      <form id="appForm">
+        <input type="hidden" id="editId">
+
+        <label>Company Name</label>
+        <input type="text" id="company" required>
+
+        <label>Role</label>
+        <input type="text" id="role" required>
+
+        <label>Date Applied</label>
+        <input type="date" id="dateApplied" required>
+
+        <label>Status</label>
+        <select id="status">
+          <option>Applied</option>
+          <option>Interview</option>
+          <option>Offer</option>
+          <option>Rejected</option>
+        </select>
+
+        <label>Job Link (optional)</label>
+        <input type="url" id="jobLink" placeholder="https://...">
+
+        <label>Follow-up Date (optional)</label>
+        <input type="date" id="followUp">
+
+        <label>Notes (optional)</label>
+        <textarea id="notes" rows="3" placeholder="Interviewer name, prep notes, referral contact..."></textarea>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>Job Application Tracker - built with HTML, CSS &amp; JavaScript (data stored locally in your browser)</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
